@@ -39,25 +39,11 @@ private:
 
     int totalFireflies=100; // default total fireflies
 
-    std::string flyTypes[17] = {
-        "˙",
-        "･",
-        "·",
-        "‧",
-        "⸱",
-        "∙",
-        "⋅",
-        "⦁",
-        "•",
-        "﹒",
-        "ᐧ",
-        "・",
-        "ׄ",
-        "֯",
-        "ּ",
-        "ٜ",
-        "۠"
-    };
+    const char* randomFlyGlyph() {
+        // Each dot must occupy one cell so it cannot recolor a neighboring bush shade.
+        static constexpr const char* dots[] = {"･", "⸱", "∙", "⋅", "⦁", "ᐧ"};
+        return dots[dist() % (sizeof(dots) / sizeof(dots[0]))];
+    }
 
 // firefly struct
 private:
@@ -245,22 +231,8 @@ private:
 
     std::string bufferString; // buffer string to hold the output before printing to terminal
 
-    void drawFireflies(firefly& f){
-        bufferString += "\033[" + std::to_string(f.position.row + 1) + ";" +
-                                std::to_string(f.position.col + 1) + "H";
-        bufferString += "\033[48;2;" + std::to_string(bgColor.r) + ";" +
-                                    std::to_string(bgColor.g) + ";" +
-                                    std::to_string(bgColor.b) + "m";
-        bufferString += "\033[38;2;" + std::to_string(f.color.r) + ";" +
-                                    std::to_string(f.color.g) + ";" +
-                                    std::to_string(f.color.b) + "m";
-        bufferString += f.fly;
-        bufferString += "\033[0m";
-    }
-    void subDarwFireflies(firefly& f) {
-        (void)f;
-
-        rgb greens[] = {
+    rgb backgroundAt(int r, int c) const {
+        static constexpr rgb greens[] = {
             {3, 12, 4},
             {5, 16, 5},
             {8, 21, 7},
@@ -270,36 +242,53 @@ private:
             {32, 43, 14}
         };
 
+        int bushHeight = (c * 7 + (c / 3) * 5) % 5;
+
+        for(int center = -4; center < terminalCols + 5; center += 9) {
+            int distance = std::abs(c - center);
+
+            if(distance < 4) {
+                int height = 9 + ((std::abs(center) * 7 + 13) % 6);
+                int shape = height - distance * distance / 3;
+
+                if(shape > bushHeight)
+                    bushHeight = shape;
+            }
+        }
+
+        rgb color = bgColor;
+
+        if(r >= terminalRows - bushHeight) {
+            int shade = (c * 11 + r * 7 + (c / 4) * 3 + (r / 2)) % 7;
+            color = greens[shade];
+        }
+
+        return color;
+    }
+
+    void setBackground(int row, int col) {
+        const rgb color = backgroundAt(row, col);
+        bufferString += "\033[48;2;" + std::to_string(color.r) + ";" +
+                                    std::to_string(color.g) + ";" +
+                                    std::to_string(color.b) + "m";
+    }
+
+    void drawFireflies(firefly& f){
+        bufferString += "\033[" + std::to_string(f.position.row + 1) + ";" +
+                                std::to_string(f.position.col + 1) + "H";
+        setBackground(f.position.row, f.position.col);
+        bufferString += "\033[38;2;" + std::to_string(f.color.r) + ";" +
+                                    std::to_string(f.color.g) + ";" +
+                                    std::to_string(f.color.b) + "m";
+        bufferString += f.fly;
+        bufferString += "\033[0m";
+    }
+    void drawBackground() {
         for(int r = 0; r < terminalRows; r++) {
             bufferString += "\033[" + std::to_string(r + 1) + ";1H";
 
             for(int c = 0; c < terminalCols; c++) {
-                int bushHeight = (c * 7 + (c / 3) * 5) % 5;
-
-                for(int center = -4; center < terminalCols + 5; center += 9) {
-                    int distance = std::abs(c - center);
-
-                    if(distance < 4) {
-                        int height = 9 + ((std::abs(center) * 7 + 13) % 6);
-                        int shape = height - distance * distance / 3;
-
-                        if(shape > bushHeight)
-                            bushHeight = shape;
-                    }
-                }
-
-                rgb color = bgColor;
-
-                if(r >= terminalRows - bushHeight) {
-                    int shade = (c * 11 + r * 7 + (c / 4) * 3 + (r / 2)) % 7;
-                    color = greens[shade];
-                }
-
-                bufferString += "\033[48;2;" +
-                    std::to_string(color.r) + ";" +
-                    std::to_string(color.g) + ";" +
-                    std::to_string(color.b) + "m";
-
+                setBackground(r, c);
                 bufferString += ' ';
             }
         }
@@ -337,7 +326,7 @@ public:
             f.position.col = dist() % (terminalCols>0?terminalCols:1);
             f.targetColor  = colors[ dist() % 6 ];
             f.color        = originColor;
-            f.fly          = flyTypes[ dist() % 17 ];
+            f.fly          = randomFlyGlyph();
             f.physicsRightwardSpeed = (dist()&1) ? (0.2f + (dist()%60)/100.0f) : 0.0f;
             f.physicsLeftwardSpeed  = (dist()&1) ? (0.2f + (dist()%60)/100.0f) : 0.0f;
             f.physicsDownwardSpeed  = (float)((dist()%8)+2); // vertical sleep timer
@@ -351,7 +340,7 @@ public:
 
     int nextFrame(){
         updateTerminalSize();
-        subDarwFireflies(fireflies[0]);
+        drawBackground();
         for(int i=0;i<fireflyCount;i++){
             simulateFirefly(fireflies[i]);
             drawFireflies(fireflies[i]);
@@ -408,7 +397,7 @@ public:
             f.position.col = dist() % (terminalCols>0?terminalCols:1);
             f.targetColor  = colors[ dist() % 6 ];
             f.color        = originColor;
-            f.fly          = flyTypes[ dist() % 17 ];
+            f.fly          = randomFlyGlyph();
             f.physicsRightwardSpeed = (dist()&1) ? (0.2f + (dist()%60)/100.0f) : 0.0f;
             f.physicsLeftwardSpeed  = (dist()&1) ? (0.2f + (dist()%60)/100.0f) : 0.0f;
             f.physicsDownwardSpeed  = (float)((dist()%8)+2); // vertical sleep timer
