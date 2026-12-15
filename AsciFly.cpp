@@ -6,6 +6,8 @@
 #include <unistd.h>
 #include <cstdlib>   // rand(), srand()
 #include <ctime>     // time()
+#include <cmath>     // std::sqrt()
+#include <algorithm> // std::min(), std::max()
 
 
 class ascifly{
@@ -38,6 +40,17 @@ private:
     };
 
     int totalFireflies=100; // default total fireflies
+
+    // bush glow: how strongly a firefly lights the bushes around it
+    float glowStrength=0.14f; // share of the firefly color added at its own cell
+    float glowRadius=4.0f;    // in columns; rows count double since cells are about twice as tall as wide
+
+    struct rgbf {
+        float r=0.0f;
+        float g=0.0f;
+        float b=0.0f;
+    };
+    std::vector<rgbf> glow; // per-cell glow light, rebuilt every frame
 
     const char* randomFlyGlyph() {
         // Each dot must occupy one cell so it cannot recolor a neighboring bush shade.
@@ -261,9 +274,51 @@ private:
         if(r >= terminalRows - bushHeight) {
             int shade = (c * 11 + r * 7 + (c / 4) * 3 + (r / 2)) % 7;
             color = greens[shade];
+
+            const size_t i = (size_t)r * terminalCols + c;
+            if(i < glow.size()) {
+                color.r = std::min(255, color.r + (int)glow[i].r);
+                color.g = std::min(255, color.g + (int)glow[i].g);
+                color.b = std::min(255, color.b + (int)glow[i].b);
+            }
         }
 
         return color;
+    }
+
+    // Spreads each firefly's current color over the cells around it.
+    // The light fades with distance and with the firefly's blink phase.
+    void updateGlow() {
+        glow.assign((size_t)terminalRows * terminalCols, rgbf());
+        if(glowStrength <= 0.0f || glowRadius <= 0.0f) return;
+
+        const int reachCols = (int)glowRadius;
+        const int reachRows = (int)(glowRadius / 2.0f);
+
+        for(int i = 0; i < fireflyCount; i++) {
+            const firefly& f = fireflies[i];
+            const float pulse = f.isDimming ? (1.0f - f.blinkCounter) : f.blinkCounter;
+            const float intensity = glowStrength * (0.35f + 0.65f * pulse);
+
+            for(int dr = -reachRows; dr <= reachRows; dr++) {
+                const int r = f.position.row + dr;
+                if(r < 0 || r >= terminalRows) continue;
+
+                for(int dc = -reachCols; dc <= reachCols; dc++) {
+                    const int c = f.position.col + dc;
+                    if(c < 0 || c >= terminalCols) continue;
+
+                    const float d = std::sqrt((float)(dc * dc) + 4.0f * dr * dr) / glowRadius;
+                    if(d >= 1.0f) continue;
+
+                    const float w = intensity * (1.0f - d) * (1.0f - d);
+                    rgbf& g = glow[(size_t)r * terminalCols + c];
+                    g.r += f.color.r * w;
+                    g.g += f.color.g * w;
+                    g.b += f.color.b * w;
+                }
+            }
+        }
     }
 
     void setBackground(int row, int col) {
@@ -340,9 +395,12 @@ public:
 
     int nextFrame(){
         updateTerminalSize();
-        drawBackground();
         for(int i=0;i<fireflyCount;i++){
             simulateFirefly(fireflies[i]);
+        }
+        updateGlow();
+        drawBackground();
+        for(int i=0;i<fireflyCount;i++){
             drawFireflies(fireflies[i]);
         }
         pushBufferToTerminal();
@@ -407,6 +465,17 @@ public:
         }
         fireflyCount=totalFireflies;
 
+        return 0;
+    }
+
+    // 0 turns the bush glow off; around 0.1-0.25 looks natural
+    int changeGlow(float strength, float radius){
+        if(strength < 0.0f || radius < 0.0f){
+            std::cout<<"Error: Glow strength and radius must be 0 or greater."<<std::endl;
+            return -1;
+        }
+        glowStrength=strength;
+        glowRadius=radius;
         return 0;
     }
 
