@@ -1,2 +1,118 @@
 # AsciFly
-a c++ single class library to simulate firefly in terminal window with physics and true colour gradients.
+
+<div align="center">
+    <img src="https://img.shields.io/badge/C%2B%2B-single--file-blue?style=flat-square" alt="C++ single file"/>
+    <img src="https://img.shields.io/badge/%20behivoural%20Engine-orange?style=flat-square" alt="behivoural engine"/>
+    <img src="https://img.shields.io/badge/render-nexFrame-brightgreen?style=flat-square" alt="nexFrame based generation"/>
+    <img src="https://img.shields.io/badge/license-see%20repo-lightgrey?style=flat-square" alt="license"/>
+    <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
+    <img src="https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS"/>
+</div>
+
+<div align="center">a c++ single file based firefly simulation system - with a customization system and behivoural implementation.</div>
+
+<div align="center">
+<img src="demoGifs/2.gif" alt="ascifly" width="300"/>
+<img src="demoGifs/3.gif" alt="ascifly" width="300"/>
+<img src="demoGifs/4.gif" alt="ascifly" width="300"/>
+<img src="demoGifs/5.gif" alt="ascifly" width="300"/>
+<img src="demoGifs/6.gif" alt="ascifly" width="300"/>
+</div>
+
+<div align="center">Above image is combination of five differnt demos each one having different colors</div>
+
+---
+
+including - **custom mini behivoural engine** and  **nexFrame based frame generation** of firelies in the terminal.
+
+## what is it?
+AsciFly is a project that combines the aesthetic design of a firefllies near bushes with proper lighting and a behiviour simulation with nexFrame based generation.
+
+## why?
+i was playing minecraft and i usualy don't use firefly bush but when i used it, i found it mesmerizing and my eyes kinda shine at that the beauty it holding.
+
+rather than that staring it i sit on my table and start coding it in c++ and here it is.
+
+## why single file c++?
+it meant to be accessible so anyone can just use it in their own projects without having to worry about dependencies or complex build systems. A single file implementation allows for easy integration and experimentation as well as lightweight distribution.
+
+## what about other languages?
+i work on it for sure soon
+
+here are both maine files - architecture and idea
+[architecture](ARCHITECTURE.md) and [idea](IDEA.md)
+
+## how to use it?
+i directly linking demo file so it become understadable:
+[demo](demoCodes/main.cpp)
+
+directly run it in terminal and see the demo.
+customize it as you want, change the colors and different stuff as well as count and all.
+
+## API and Documentation
+it's single file so just do
+```cpp
+#include "AsciFly.cpp"
+```
+
+then
+```cpp
+int main(){
+    ascifly af;
+    af.hideCursor(); // hide cursor for better visual effect
+    //af.changeTotalFireflies(500); // set total fireflies to 100
+    while(true){
+        af.nextFrame();
+        usleep(50000); // sleep for 50 milliseconds
+    }
+    return 0;
+}
+```
+
+values are default set, later to change these values you can use the setter methods
+```cpp
+// helper methods - to change things at runtime - like wind and gravity and all
+    hideCursor(); // hide cursor for better visual effect
+    showCursor(); // show cursor for better visual effect
+    changeTotalFireflies(int count); // set total fireflies to count
+    changeOriginColor(int colorIndex); // set origin color to colorIndex
+    changePalleteColor(int colorIndex, int newColorIndex); // change palette color from colorIndex to newColorIndex
+```
+
+## about Behivoural engine
+it's very simple - i took implementation of natural firelfy simulation, you can search it using google and you fin it easily.
+
+logic is in this method
+upsateFireflyPosition() - it updates the position of each firefly based on its current state and the defined behivioural rules.
+
+## about cross platform
+next update will be cross platform, for now it is only tested on linux. but it should work on macOS as well.
+
+## can i use it in my project?
+sure to, just remember it might need a bit of tweaking to fit your project, otherwise it can be a great addition. just remember it is a whole freame generation system so it might not fit in all projects, but if you want to use it in your project then you can do it as screensaver or background may be.
+
+## about designs of these fireflies
+they are just small, very small for terminal. so i chose smallest dots like character and later put them.
+
+## about complexities
+it's not very optimised i would say - coz two things happens in single iteration
+- bakcground + bush || complete
+- fireflies || complete
+
+so it might lag
+
+**dev note: fly count is recomended 100-500, above it might make terminal struggle - you can try anyways, it might won't in yours**
+
+## recommendations
+this one is for users specifically, i made some palletes for you to use in your project, you can use them or make your own pallete.
+[RECOMENDATIONS.md](RECOMENDATIONS.md)
+
+## where can i contribute?
+you can contribute by creating pull requests, reporting issues, or suggesting improvements. If you have ideas for new features or enhancements, feel free to share them. Your contributions are welcome and appreciated!
+
+## proper big scenary
+<img src="demoGifs/1.gif" alt="ascifly"/>
+
+---
+
+<div align="center">AsciFly - made with shine in eyes and night.</div>
