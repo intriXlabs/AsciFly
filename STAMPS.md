@@ -23,3 +23,6 @@ fixed: fireflies.resize(totalFireflies);
 to maintain the size of the vector when changing totalFireflies, so that it doesn't keep growing indefinitely.
 
 updated readme and gifs
+
+## 16 dec 2026 2nd update
+added windows terminal support, now it should work on windows as well. but still needs testing.

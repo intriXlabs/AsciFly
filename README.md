@@ -7,9 +7,10 @@
     <img src="https://img.shields.io/badge/license-see%20repo-lightgrey?style=flat-square" alt="license"/>
     <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
     <img src="https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS"/>
+    <img src="https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows"/>
 </div>
 
-<div align="center">a c++ single file based firefly simulation system - with a customization system and behivoural implementation.</div>
+<div align="center">a c++ <b>cross platform</b> single file based firefly simulation system - with a customization system and behivoural implementation.</div>
 
 <div align="center">
 <img src="demoGifs/2.gif" alt="ascifly" width="300"/>
@@ -84,9 +85,6 @@ it's very simple - i took implementation of natural firelfy simulation, you can 
 
 logic is in this method
 upsateFireflyPosition() - it updates the position of each firefly based on its current state and the defined behivioural rules.
-
-## about cross platform
-next update will be cross platform, for now it is only tested on linux. but it should work on macOS as well.
 
 ## can i use it in my project?
 sure to, just remember it might need a bit of tweaking to fit your project, otherwise it can be a great addition. just remember it is a whole freame generation system so it might not fit in all projects, but if you want to use it in your project then you can do it as screensaver or background may be.
