@@ -2,8 +2,18 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <sys/ioctl.h>
+
+#if defined(_WIN32) || defined(_WIN64)
+#include <windows.h>
+
+#elif defined(__linux__) || defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>
+#include <sys/ioctl.h>
+
+#else
+#error "Unsupported platform"
+#endif
+
 #include <cstdlib>   // rand(), srand()
 #include <ctime>     // time()
 #include <cmath>     // std::sqrt()
@@ -90,10 +100,57 @@ private:
 
 private:
     int updateTerminalSize(){
-        struct winsize w;
-        ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
-        terminalRows=w.ws_row;
-        terminalCols=w.ws_col;
+        int tempRows = 0;
+        int tempCols = 0;
+
+        #if defined(__linux__) || defined(__APPLE__)
+        try {
+            struct winsize ws {};
+
+            if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == -1)
+                throw std::runtime_error("Terminal dimension extraction failed.");
+
+            if (ws.ws_row == 0 || ws.ws_col == 0)
+                throw std::runtime_error("Invalid terminal dimensions.");
+
+            tempRows = ws.ws_row;
+            tempCols = ws.ws_col;
+        }
+        catch (const std::exception& e) {
+            std::cerr << "[Treyonic] " << e.what() << "\n";
+            return false;
+        }
+
+        #elif defined(_WIN32)
+        try {
+            HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+
+            CONSOLE_SCREEN_BUFFER_INFO ws{};
+
+            if (console == INVALID_HANDLE_VALUE ||
+                console == nullptr ||
+                !GetConsoleScreenBufferInfo(console, &ws)) {
+                throw std::runtime_error("Terminal dimension extraction failed.");
+            }
+
+            tempRows = ws.srWindow.Bottom - ws.srWindow.Top + 1;
+            tempCols = ws.srWindow.Right - ws.srWindow.Left + 1;
+
+            if (tempRows == 0 || tempCols == 0)
+                throw std::runtime_error("Invalid terminal dimensions.");
+        }
+        catch (const std::exception& e) {
+            std::cerr << "[Treyonic] " << e.what() << "\n";
+            return false;
+        }
+
+        #else
+            std::cerr << "[Treyonic] Warning: Terminal dimension extraction not supported on this platform.\n";
+            return false;
+        #endif
+
+        terminalRows = tempRows;
+        terminalCols = tempCols;
         return 0;
     }
 
