@@ -448,6 +448,7 @@ public:
         }
         totalFireflies=newTotal;
 
+        fireflies.resize(totalFireflies);   
         for(int i=fireflyCount;i<totalFireflies;i++){
             fireflies.push_back(firefly());
             firefly& f = fireflies[i];
