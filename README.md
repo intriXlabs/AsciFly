@@ -122,8 +122,8 @@ values are default set, later to change these values you can use the setter meth
     hideCursor(); // hide cursor for better visual effect
     showCursor(); // show cursor for better visual effect
     changeTotalFireflies(int count); // set total fireflies to count
-    changeOriginColor(int colorIndex); // set origin color to colorIndex
-    changePalleteColor(int colorIndex, int newColorIndex); // change palette color from colorIndex to newColorIndex
+    changeOriginColor(std::string newColor);        // takes hex string, not int
+    changePallete(std::string x6);                  // takes 6 hex strings, no single-index setter
 ```
 
 ## about Behivoural engine
