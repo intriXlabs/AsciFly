@@ -29,7 +29,7 @@ including - **custom mini behivoural engine** and  **nexFrame based frame genera
 ## what is it?
 AsciFly is a project that combines the aesthetic design of a firefllies near bushes with proper lighting and a behiviour simulation with nexFrame based generation.
 
-additionally, it also has a shell version that can be installed and run directly from the terminal, providing a convenient way to experience the mesmerizing effect of fireflies in a terminal environment.
+additionally, it also has a CLI screen saver that can be installed and run directly from the terminal, providing a convenient way to experience the mesmerizing effect of fireflies in a terminal environment.
 
 ## why?
 i was playing minecraft and i usualy don't use firefly bush but when i used it, i found it mesmerizing and my eyes kinda shine at that the beauty it holding.
@@ -47,14 +47,15 @@ here are both maine files - architecture and idea
 
 ---
 
-## how to install shell version?
+## how to install CLI screen-saver?
 
-the whole shell version is in demoCodes/main.cpp, so if you want to edit something - go there and edit it, then recompile it.
+the whole CLI screen saver is in demoCodes/main.cpp, so if you want to edit something - go there and edit it, then recompile it.
 it's most customizable version i can get to make till now.
 
 <img src="demoGifs/8.gif" alt="ascifly"/>
 
 **how to activate it**: ascifly
+
 **how to close it**: ctrl+c 
 
 ### for linux and macOS users
