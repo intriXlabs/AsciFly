@@ -26,3 +26,8 @@ updated readme and gifs
 
 ## 16 dec 2026 2nd update
 added windows terminal support, now it should work on windows as well. but still needs testing.
+
+## 20 december 2026
+added bash mode and install.sh for proper installation of the shell version. now you can run it directly from terminal by typing ascifly.
+
+also added windows install.bat for windows users, now you can run it directly from cmd or powershell by typing ascifly.     

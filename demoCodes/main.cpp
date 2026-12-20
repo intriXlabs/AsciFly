@@ -7,7 +7,7 @@ int main(){
     af.changeTotalFireflies(100); // set total fireflies to 100
     while(true){
         af.nextFrame();
-        usleep(50000); // sleep for 50 milliseconds
+        usleep(16667); // sleep for 50 milliseconds
     }
     return 0;
 }

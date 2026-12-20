@@ -1,4 +1,4 @@
-# AsciFly
+# AsciFly 2.0
 
 <div align="center">
     <img src="https://img.shields.io/badge/C%2B%2B-single--file-blue?style=flat-square" alt="C++ single file"/>
@@ -29,6 +29,8 @@ including - **custom mini behivoural engine** and  **nexFrame based frame genera
 ## what is it?
 AsciFly is a project that combines the aesthetic design of a firefllies near bushes with proper lighting and a behiviour simulation with nexFrame based generation.
 
+additionally, it also has a shell version that can be installed and run directly from the terminal, providing a convenient way to experience the mesmerizing effect of fireflies in a terminal environment.
+
 ## why?
 i was playing minecraft and i usualy don't use firefly bush but when i used it, i found it mesmerizing and my eyes kinda shine at that the beauty it holding.
 
@@ -42,6 +44,49 @@ i work on it for sure soon
 
 here are both maine files - architecture and idea
 [architecture](ARCHITECTURE.md) and [idea](IDEA.md)
+
+---
+
+## how to install shell version?
+
+the whole shell version is in demoCodes/main.cpp, so if you want to edit something - go there and edit it, then recompile it.
+it's most customizable version i can get to make till now.
+
+<img src="demoGifs/8.gif" alt="ascifly"/>
+
+**how to activate it**: ascifly
+**how to close it**: ctrl+c 
+
+### for linux and macOS users
+
+execute the following command in your terminal:
+
+```
+# 1. From the repo root (where demoCodes/ lives):
+chmod +x install.sh
+./install.sh          # asks for your password once (installs to /usr/local/bin)
+
+# 2. Load the new alias into your current shell:
+source ~/.bashrc      # bash users
+# source ~/.zshrc     # zsh users
+
+# 3. Test:
+ascifly
+```
+
+---
+### for windows users
+
+as much i understand it support latest windows 10 and 11:
+
+```
+REM From repo root (where demoCodes\main.cpp lives) or say the entry point of repo:
+install.bat
+
+REM Then open a NEW cmd / PowerShell window (PATH change needs restart)
+ascifly
+```
+
 
 ## how to use it?
 i directly linking demo file so it become understadable:
