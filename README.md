@@ -45,6 +45,12 @@ i work on it for sure soon
 here are both maine files - architecture and idea
 [architecture](ARCHITECTURE.md) and [idea](IDEA.md)
 
+## per frame operations
+assuming: only algorithmic operations, no syscalls, no string building, no memory allocations, no other overheads.
+main bottleneck is terminal rendering, not the simulation. simulation itself is dirt cheap just 80 ops at worst for fly calculation.
+
+read it here: [per frame operations](OPSDATA.md)
+
 ---
 
 ## how to install CLI screen-saver?

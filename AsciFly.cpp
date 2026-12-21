@@ -499,8 +499,8 @@ public:
         }
         // 32767 is the maximum value for a signed 16-bit integer, which is the maximum number of fireflies that can be handled in this simulation.
         // not really needed but just to be safe - even though it never gets such big
-        if(newTotal>32767){
-            std::cout<<"Error: Total fireflies must be less than or equal to 1000."<<std::endl;
+        if(newTotal>32766){
+            std::cout<<"Error: Total fireflies must be less than or equal to 32766."<<std::endl;
             return -1;
         }
         totalFireflies=newTotal;
