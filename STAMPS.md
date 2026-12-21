@@ -31,3 +31,22 @@ added windows terminal support, now it should work on windows as well. but still
 added bash mode and install.sh for proper installation of the shell version. now you can run it directly from terminal by typing ascifly.
 
 also added windows install.bat for windows users, now you can run it directly from cmd or powershell by typing ascifly.     
+
+## 21 december 2026
+- fixed the bugs
+- added OPSDATA
+- fixed cli application {
+
+    before it having usleep() which was linux/mac only, and caused the issues
+    now windows using native sleep() and linux/mac using usleep() for proper sleep timing.
+    os handling is done.
+
+}
+
+- introduced two new parameters for the cli application:
+{
+    -c=COUNT : is to set count of fireflies, default is 100
+    -f=FPS : is to set the fps, default is 24
+
+    // max fireflies is 32766, and max fps is unlimited (adjust accordingly to terminal), if you set more than that it will throw an error and exit.
+}

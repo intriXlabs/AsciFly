@@ -64,6 +64,24 @@ it's most customizable version i can get to make till now.
 
 **how to close it**: ctrl+c 
 
+---
+
+**few other details**: ascifly comes with two parameters -
+
+| parameter | description | default |
+|-----------|-------------|---------|
+| -c=COUNT | set count of fireflies | 100 |
+| -f=FPS | set the fps | 24 |
+
+```
+ascifly -c=200 -f=30 // will run the CLI screen saver with 200 fireflies at 30 frames per second.
+ascifly // will run the CLI screen saver with default settings (100 fireflies at 24 frames per second).
+ascifly -c=500 // will run the CLI screen saver with 500 fireflies at default fps (24).
+ascifly -f=60 // will run the CLI screen saver with default fireflies (100) at 60 frames per second.
+```
+
+---
+
 ### for linux and macOS users
 
 execute the following command in your terminal:
