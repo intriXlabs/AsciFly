@@ -1,4 +1,4 @@
-# AsciFly 2.0
+# AsciFly 2.1
 
 <div align="center">
     <img src="https://img.shields.io/badge/C%2B%2B-single--file-blue?style=flat-square" alt="C++ single file"/>
@@ -53,69 +53,9 @@ read it here: [per frame operations](OPSDATA.md)
 
 ---
 
-## how to install CLI screen-saver?
-
-the whole CLI screen saver is in demoCodes/main.cpp, so if you want to edit something - go there and edit it, then recompile it.
-it's most customizable version i can get to make till now.
-
-<img src="demoGifs/8.gif" alt="ascifly"/>
-
-**how to activate it**: ascifly
-
-**how to close it**: ctrl+c 
-
----
-
-**few other details**: ascifly comes with two parameters -
-
-| parameter | description | default |
-|-----------|-------------|---------|
-| -c=COUNT | set count of fireflies | 100 |
-| -f=FPS | set the fps | 24 |
-
-```
-ascifly -c=200 -f=30 // will run the CLI screen saver with 200 fireflies at 30 frames per second.
-ascifly // will run the CLI screen saver with default settings (100 fireflies at 24 frames per second).
-ascifly -c=500 // will run the CLI screen saver with 500 fireflies at default fps (24).
-ascifly -f=60 // will run the CLI screen saver with default fireflies (100) at 60 frames per second.
-```
-
----
-
-### for linux and macOS users
-
-execute the following command in your terminal:
-
-```
-# 1. From the repo root (where demoCodes/ lives):
-chmod +x install.sh
-./install.sh          # asks for your password once (installs to /usr/local/bin)
-
-# 2. Load the new alias into your current shell:
-source ~/.bashrc      # bash users
-# source ~/.zshrc     # zsh users
-
-# 3. Test:
-ascifly
-```
-
----
-### for windows users
-
-as much i understand it support latest windows 10 and 11:
-
-```
-REM From repo root (where demoCodes\main.cpp lives) or say the entry point of repo:
-install.bat
-
-REM Then open a NEW cmd / PowerShell window (PATH change needs restart)
-ascifly
-```
-
-
 ## how to use it?
 i directly linking demo file so it become understadable:
-[demo](demoCodes/main.cpp)
+[demo](demoCodes/demo.cpp)
 
 directly run it in terminal and see the demo.
 customize it as you want, change the colors and different stuff as well as count and all.
@@ -180,6 +120,67 @@ you can contribute by creating pull requests, reporting issues, or suggesting im
 
 ## proper big scenary
 <img src="demoGifs/1.gif" alt="ascifly"/>
+
+---
+
+## how to install CLI screen-saver?
+
+the whole CLI screen saver is in demoCodes/main.cpp, so if you want to edit something - go there and edit it, then recompile it.
+it's most customizable version i can get to make till now.
+
+<img src="demoGifs/8.gif" alt="ascifly"/>
+
+**how to activate it**: ascifly
+
+**how to close it**: ctrl+c 
+
+---
+
+**few other details**: ascifly comes with two parameters -
+
+| parameter | description | default |
+|-----------|-------------|---------|
+| -c=COUNT | set count of fireflies | 100 |
+| -f=FPS | set the fps | 24 |
+
+```
+ascifly -c=200 -f=30 // will run the CLI screen saver with 200 fireflies at 30 frames per second.
+ascifly // will run the CLI screen saver with default settings (100 fireflies at 24 frames per second).
+ascifly -c=500 // will run the CLI screen saver with 500 fireflies at default fps (24).
+ascifly -f=60 // will run the CLI screen saver with default fireflies (100) at 60 frames per second.
+```
+
+---
+
+### for linux and macOS users
+
+execute the following command in your terminal:
+
+```
+# 1. From the repo root (where demoCodes/ lives):
+chmod +x install.sh
+./install.sh          # asks for your password once (installs to /usr/local/bin)
+
+# 2. Load the new alias into your current shell:
+source ~/.bashrc      # bash users
+# source ~/.zshrc     # zsh users
+
+# 3. Test:
+ascifly
+```
+
+---
+### for windows users
+
+as much i understand it support latest windows 10 and 11:
+
+```
+REM From repo root (where demoCodes\main.cpp lives) or say the entry point of repo:
+install.bat
+
+REM Then open a NEW cmd / PowerShell window (PATH change needs restart)
+ascifly
+```
 
 ---
 
