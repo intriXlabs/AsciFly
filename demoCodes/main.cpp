@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <limits>
+#include <csignal>
 
 #if defined(_WIN32) || defined(_WIN64)
 #include <windows.h>
@@ -11,9 +12,17 @@
 #include <unistd.h>
 #endif
 
+volatile std::sig_atomic_t running = 1;
+
+void handleInterrupt(int) {
+    running = 0;
+}
+
 int main(int argc, char* argv[]) {
-    int fps = 24;        // default 24 FPS
-    int count = 100;     // default firefly count
+    int fps = 24;
+    int count = 100;
+
+    std::signal(SIGINT, handleInterrupt);
 
     for (int i = 1; i < argc; i++) {
         const char* arg = argv[i];
@@ -48,6 +57,7 @@ int main(int argc, char* argv[]) {
 
     ascifly af;
     af.hideCursor();
+
     if (af.changeTotalFireflies(count) != 0) {
         std::cerr << "Error: failed to set firefly count to " << count << ".\n";
         return 1;
@@ -56,17 +66,17 @@ int main(int argc, char* argv[]) {
     const unsigned int frameDelayUs = static_cast<unsigned int>(1000000 / fps);
 
     #if defined(_WIN32) || defined(_WIN64)
-        timeBeginPeriod(1); // 1 ms timer resolution
+        timeBeginPeriod(1);
     #endif
 
-    while (true) {
+    while (running) {
         af.nextFrame();
 
         #if defined(_WIN32) || defined(_WIN64)
-            // Sleep(ms) has 1ms precision now; round to nearest ms (min 1)
             unsigned int ms = (frameDelayUs + 500) / 1000;
             if (ms < 1) ms = 1;
             Sleep(ms);
+
         #elif defined(__linux__) || defined(__unix__) || defined(__APPLE__)
             usleep(frameDelayUs);
         #endif
@@ -75,6 +85,9 @@ int main(int argc, char* argv[]) {
     #if defined(_WIN32) || defined(_WIN64)
         timeEndPeriod(1);
     #endif
+
+    // Terminal cleanup
+    std::cout << "\033[2J\033[H\033[?25h" << std::flush;
 
     return 0;
 }
